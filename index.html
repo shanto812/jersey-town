@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JerseyZone BD – Premium Sports Store</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg sticky-top navbar-dark glass-nav" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand-logo" href="index.html">
+      <i class="fas fa-futbol me-2 text-accent"></i>JerseyZone<span class="text-accent">BD</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+          <ul class="dropdown-menu glass-dropdown">
+            <li><a class="dropdown-item" href="shop.html?cat=football">⚽ Football</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=cricket">🏏 Cricket</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=basketball">🏀 Basketball</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=training">🏋️ Training Kits</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=sneakers">👟 Sneakers</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=accessories">🎽 Accessories</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#flash-sale">Flash Sale 🔥</a></li>
+        <li class="nav-item"><a class="nav-link" href="#new-arrivals">New Arrivals</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="nav-icon" onclick="toggleSearch()"><i class="fas fa-search"></i></a>
+        <a href="#" class="nav-icon position-relative" onclick="openWishlist()">
+          <i class="fas fa-heart"></i>
+          <span class="badge-dot" id="wishlistCount">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon position-relative">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge-dot" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box-wrap">
+    <input type="text" id="searchInput" placeholder="Search jerseys, teams, sports..." onkeyup="searchProducts()"/>
+    <i class="fas fa-times close-search" onclick="toggleSearch()"></i>
+  </div>
+</div>
+
+<!-- ===== HERO SLIDER ===== -->
+<section class="hero-section">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="hero-slide slide-1">
+          <div class="hero-overlay"></div>
+          <div class="container h-100">
+            <div class="row h-100 align-items-center">
+              <div class="col-lg-7">
+                <div class="hero-badge mb-3"><i class="fas fa-fire me-2"></i>New Season 2025</div>
+                <h1 class="hero-title">Wear The <span class="text-gradient">Champion's</span> Spirit</h1>
+                <p class="hero-sub">Premium Football Jerseys from the World's Top Clubs. Authentic Quality. Unmatched Style.</p>
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                  <a href="shop.html?cat=football" class="btn btn-gradient btn-lg">Shop Football <i class="fas fa-arrow-right ms-2"></i></a>
+                  <a href="shop.html" class="btn btn-glass btn-lg">Explore All</a>
+                </div>
+                <div class="hero-stats d-flex gap-4 mt-5">
+                  <div><h3 class="stat-num">500+</h3><small>Products</small></div>
+                  <div><h3 class="stat-num">10K+</h3><small>Happy Customers</small></div>
+                  <div><h3 class="stat-num">100%</h3><small>Authentic</small></div>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+                <div class="hero-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=500&q=80" alt="Football Jersey" class="hero-jersey-img"/>
+                  <div class="floating-badge">⚽ New Arrival</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="hero-slide slide-2">
+          <div class="hero-overlay"></div>
+          <div class="container h-100">
+            <div class="row h-100 align-items-center">
+              <div class="col-lg-7">
+                <div class="hero-badge mb-3"><i class="fas fa-bolt me-2"></i>Flash Sale – Up to 50% OFF</div>
+                <h1 class="hero-title">Cricket <span class="text-gradient-green">Jerseys</span> Collection</h1>
+                <p class="hero-sub">Bangladesh, India, Pakistan & All National Team Jerseys. Premium Quality. Fast Delivery.</p>
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                  <a href="shop.html?cat=cricket" class="btn btn-gradient-green btn-lg">Shop Cricket <i class="fas fa-arrow-right ms-2"></i></a>
+                  <a href="#flash-sale" class="btn btn-glass btn-lg">Flash Sale</a>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+                <div class="hero-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=500&q=80" alt="Cricket" class="hero-jersey-img"/>
+                  <div class="floating-badge green-badge">🏏 Best Seller</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="hero-slide slide-3">
+          <div class="hero-overlay"></div>
+          <div class="container h-100">
+            <div class="row h-100 align-items-center">
+              <div class="col-lg-7">
+                <div class="hero-badge mb-3"><i class="fas fa-star me-2"></i>Premium Sneakers</div>
+                <h1 class="hero-title">Step Into <span class="text-gradient-purple">Greatness</span></h1>
+                <p class="hero-sub">Top-brand Sneakers & Sports Shoes. Comfort meets Performance on every step.</p>
+                <div class="d-flex gap-3 flex-wrap mt-4">
+                  <a href="shop.html?cat=sneakers" class="btn btn-gradient-purple btn-lg">Shop Sneakers <i class="fas fa-arrow-right ms-2"></i></a>
+                  <a href="shop.html" class="btn btn-glass btn-lg">View All</a>
+                </div>
+              </div>
+              <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+                <div class="hero-img-wrap">
+                  <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Sneakers" class="hero-jersey-img"/>
+                  <div class="floating-badge purple-badge">👟 Trending</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- ===== TRUST BADGES ===== -->
+<section class="trust-bar py-3">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="fas fa-shipping-fast text-accent"></i><span>Fast Delivery BD</span></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="fas fa-shield-alt text-accent"></i><span>100% Authentic</span></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="fas fa-undo text-accent"></i><span>Easy Returns</span></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="trust-item"><i class="fab fa-whatsapp text-accent"></i><span>WhatsApp Support</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section class="section-dark py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Browse By Sport</span>
+      <h2 class="section-title">Featured <span class="text-gradient">Categories</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="shop.html?cat=football" class="cat-card">
+          <div class="cat-icon">⚽</div>
+          <h6>Football</h6>
+          <small id="count-football">Loading...</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="shop.html?cat=cricket" class="cat-card">
+          <div class="cat-icon">🏏</div>
+          <h6>Cricket</h6>
+          <small id="count-cricket">Loading...</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="shop.html?cat=basketball" class="cat-card">
+          <div class="cat-icon">🏀</div>
+          <h6>Basketball</h6>
+          <small id="count-basketball">Loading...</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="shop.html?cat=training" class="cat-card">
+          <div class="cat-icon">🏋️</div>
+          <h6>Training</h6>
+          <small id="count-training">Loading...</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="shop.html?cat=sneakers" class="cat-card">
+          <div class="cat-icon">👟</div>
+          <h6>Sneakers</h6>
+          <small id="count-sneakers">Loading...</small>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="shop.html?cat=accessories" class="cat-card">
+          <div class="cat-icon">🎽</div>
+          <h6>Accessories</h6>
+          <small id="count-accessories">Loading...</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRENDING PRODUCTS ===== -->
+<section class="section-darker py-5" id="trending">
+  <div class="container">
+    <div class="section-header d-flex align-items-center justify-content-between mb-5 flex-wrap gap-3">
+      <div>
+        <span class="section-badge">Hot Right Now</span>
+        <h2 class="section-title mb-0">Trending <span class="text-gradient">Products</span></h2>
+      </div>
+      <a href="shop.html?sort=popular" class="btn btn-outline-accent">View All <i class="fas fa-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4" id="trendingGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-accent" role="status"></div>
+        <p class="mt-3 text-muted">Loading products...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLASH SALE ===== -->
+<section class="flash-sale-section py-5" id="flash-sale">
+  <div class="container">
+    <div class="flash-sale-header d-flex align-items-center justify-content-between mb-5 flex-wrap gap-3">
+      <div>
+        <span class="section-badge badge-red"><i class="fas fa-bolt me-1"></i>Limited Time</span>
+        <h2 class="section-title mb-0">Flash <span class="text-gradient-red">Sale 🔥</span></h2>
+      </div>
+      <div class="countdown-wrap">
+        <span class="countdown-label">Ends In:</span>
+        <div class="countdown" id="countdown">
+          <div class="cdown-box"><span id="ch">00</span><small>HRS</small></div>
+          <div class="cdown-sep">:</div>
+          <div class="cdown-box"><span id="cm">00</span><small>MIN</small></div>
+          <div class="cdown-sep">:</div>
+          <div class="cdown-box"><span id="cs">00</span><small>SEC</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="row g-4" id="flashSaleGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-accent" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BANNER PROMO ===== -->
+<section class="promo-banner-section py-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="promo-card promo-football">
+          <div>
+            <span class="promo-tag">New Season</span>
+            <h3>Football Jerseys</h3>
+            <p>Latest 2024/25 kits from top clubs</p>
+            <a href="shop.html?cat=football" class="btn btn-sm btn-gradient mt-2">Shop Now</a>
+          </div>
+          <div class="promo-emoji">⚽</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="promo-card promo-cricket">
+          <div>
+            <span class="promo-tag">Trending</span>
+            <h3>Cricket Collection</h3>
+            <p>National & club cricket jerseys</p>
+            <a href="shop.html?cat=cricket" class="btn btn-sm btn-gradient-green mt-2">Shop Now</a>
+          </div>
+          <div class="promo-emoji">🏏</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BEST SELLERS ===== -->
+<section class="section-dark py-5" id="best-sellers">
+  <div class="container">
+    <div class="section-header d-flex align-items-center justify-content-between mb-5 flex-wrap gap-3">
+      <div>
+        <span class="section-badge">Customer Favourites</span>
+        <h2 class="section-title mb-0">Best <span class="text-gradient">Sellers</span></h2>
+      </div>
+      <a href="shop.html?sort=popular" class="btn btn-outline-accent">View All</a>
+    </div>
+    <div class="row g-4" id="bestSellersGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-accent" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEW ARRIVALS ===== -->
+<section class="section-darker py-5" id="new-arrivals">
+  <div class="container">
+    <div class="section-header d-flex align-items-center justify-content-between mb-5 flex-wrap gap-3">
+      <div>
+        <span class="section-badge">Just Dropped</span>
+        <h2 class="section-title mb-0">New <span class="text-gradient">Arrivals</span></h2>
+      </div>
+      <a href="shop.html?sort=latest" class="btn btn-outline-accent">View All</a>
+    </div>
+    <div class="row g-4" id="newArrivalsGrid">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-accent" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="section-dark py-5">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Testimonials</span>
+      <h2 class="section-title">What Our <span class="text-gradient">Customers Say</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Excellent quality jersey! Exactly like the original. Fast delivery in Dhaka. Will order again!"</p>
+          <div class="reviewer"><div class="reviewer-avatar">R</div><div><strong>Rakib Hossain</strong><small>Dhaka</small></div></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Best sports store in BD! Got my cricket jersey on time before the match. Premium quality at great price."</p>
+          <div class="reviewer"><div class="reviewer-avatar">S</div><div><strong>Sumaiya Ahmed</strong><small>Chittagong</small></div></div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="review-stars">⭐⭐⭐⭐⭐</div>
+          <p class="review-text">"Ordered basketball jersey via WhatsApp. Super easy and professional service. Highly recommended!"</p>
+          <div class="reviewer"><div class="reviewer-avatar">T</div><div><strong>Tarek Rahman</strong><small>Sylhet</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="newsletter-section py-5">
+  <div class="container">
+    <div class="newsletter-card">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h3 class="newsletter-title">Subscribe & Get <span class="text-gradient">10% OFF</span></h3>
+          <p class="text-muted">Get exclusive deals, new arrivals & flash sale alerts directly to your inbox!</p>
+        </div>
+        <div class="col-lg-6">
+          <div class="newsletter-form d-flex gap-2">
+            <input type="email" class="form-control" placeholder="Enter your email address..." id="newsletterEmail"/>
+            <button class="btn btn-gradient px-4" onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer-dark pt-5 pb-3">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-lg-4">
+        <div class="brand-logo mb-3 fs-4"><i class="fas fa-futbol me-2 text-accent"></i>JerseyZone<span class="text-accent">BD</span></div>
+        <p class="text-muted">Bangladesh's #1 Premium Sports Jersey Store. Authentic quality, fast delivery, and unmatched customer service.</p>
+        <div class="social-links d-flex gap-3 mt-3">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/8801XXXXXXXXX" class="social-btn whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="footer-heading">Shop</h6>
+        <ul class="footer-links">
+          <li><a href="shop.html?cat=football">Football Jerseys</a></li>
+          <li><a href="shop.html?cat=cricket">Cricket Jerseys</a></li>
+          <li><a href="shop.html?cat=basketball">Basketball</a></li>
+          <li><a href="shop.html?cat=training">Training Kits</a></li>
+          <li><a href="shop.html?cat=sneakers">Sneakers</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <h6 class="footer-heading">Help</h6>
+        <ul class="footer-links">
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Delivery Info</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Order Tracking</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="footer-heading">Contact Us</h6>
+        <div class="footer-contact">
+          <div class="contact-item"><i class="fab fa-whatsapp text-accent"></i><a href="https://wa.me/8801XXXXXXXXX">+880 1XXX-XXXXXX</a></div>
+          <div class="contact-item"><i class="fas fa-envelope text-accent"></i><a href="mailto:info@jerseyzone.com.bd">info@jerseyzone.com.bd</a></div>
+          <div class="contact-item"><i class="fas fa-map-marker-alt text-accent"></i><span>Dhaka, Bangladesh</span></div>
+          <div class="contact-item"><i class="fas fa-clock text-accent"></i><span>Sat–Thu: 10AM – 10PM</span></div>
+        </div>
+        <div class="payment-icons mt-3">
+          <span class="payment-badge">bKash</span>
+          <span class="payment-badge">Nagad</span>
+          <span class="payment-badge">Rocket</span>
+          <span class="payment-badge">COD</span>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-hr"/>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3">
+      <p class="mb-0 text-muted small">© 2025 JerseyZoneBD. All rights reserved.</p>
+      <div class="d-flex gap-3">
+        <a href="admin.html" class="text-muted small text-decoration-none">Admin Panel</a>
+        <span class="text-muted small">|</span>
+        <span class="text-muted small">Made with ❤️ in Bangladesh</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content glass-modal">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0" id="quickViewBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST MODAL -->
+<div class="modal fade" id="wishlistModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-modal">
+      <div class="modal-header border-0">
+        <h5 class="modal-title"><i class="fas fa-heart text-accent me-2"></i>My Wishlist</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="wishlistBody">
+        <p class="text-muted text-center py-4">Your wishlist is empty.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="mainToast" class="toast align-items-center border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg">Added to cart!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>
+  // Init homepage
+  document.addEventListener('DOMContentLoaded', function() {
+    loadCategoryCounts();
+    loadSection('trendingGrid', 'popular', 8);
+    loadSection('flashSaleGrid', 'flash', 4);
+    loadSection('bestSellersGrid', 'bestseller', 8);
+    loadSection('newArrivalsGrid', 'latest', 8);
+    startCountdown();
+    updateCartBadge();
+    updateWishlistBadge();
+  });
+
+  function loadSection(gridId, filter, limit) {
+    fetch(`php/get_products.php?filter=${filter}&limit=${limit}`)
+      .then(r => r.json())
+      .then(data => {
+        const grid = document.getElementById(gridId);
+        if (!data.success || !data.products.length) {
+          grid.innerHTML = '<div class="col-12 text-center py-4"><p class="text-muted">No products found. Add products from the <a href="admin.html" class="text-accent">Admin Panel</a>.</p></div>';
+          return;
+        }
+        grid.innerHTML = data.products.map(p => buildProductCard(p)).join('');
+      })
+      .catch(() => {
+        document.getElementById(gridId).innerHTML = '<div class="col-12 text-center py-4"><p class="text-muted">⚠️ Could not load products. Please check your PHP/MySQL setup.</p></div>';
+      });
+  }
+
+  function loadCategoryCounts() {
+    const cats = ['football','cricket','basketball','training','sneakers','accessories'];
+    cats.forEach(cat => {
+      fetch(`php/get_products.php?cat=${cat}&count_only=1`)
+        .then(r => r.json())
+        .then(data => {
+          const el = document.getElementById(`count-${cat}`);
+          if (el) el.textContent = (data.count || 0) + ' Products';
+        }).catch(() => {
+          const el = document.getElementById(`count-${cat}`);
+          if (el) el.textContent = '-- Products';
+        });
+    });
+  }
+
+  function startCountdown() {
+    const end = new Date();
+    end.setHours(end.getHours() + 8);
+    function tick() {
+      const now = new Date();
+      let diff = Math.max(0, end - now);
+      const h = Math.floor(diff/3600000); diff %= 3600000;
+      const m = Math.floor(diff/60000); diff %= 60000;
+      const s = Math.floor(diff/1000);
+      document.getElementById('ch').textContent = String(h).padStart(2,'0');
+      document.getElementById('cm').textContent = String(m).padStart(2,'0');
+      document.getElementById('cs').textContent = String(s).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function toggleSearch() {
+    document.getElementById('searchOverlay').classList.toggle('active');
+    if (document.getElementById('searchOverlay').classList.contains('active')) {
+      document.getElementById('searchInput').focus();
+    }
+  }
+
+  function searchProducts() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q.length > 1) {
+      window.location.href = `shop.html?search=${encodeURIComponent(q)}`;
+    }
+  }
+
+  function subscribeNewsletter() {
+    const email = document.getElementById('newsletterEmail').value;
+    if (!email || !email.includes('@')) { showToast('Please enter a valid email.', 'warning'); return; }
+    showToast('🎉 Subscribed! You\'ll get 10% off your first order.', 'success');
+    document.getElementById('newsletterEmail').value = '';
+  }
+
+  function openWishlist() {
+    const wishlist = JSON.parse(localStorage.getItem('jz_wishlist') || '[]');
+    const body = document.getElementById('wishlistBody');
+    if (!wishlist.length) {
+      body.innerHTML = '<p class="text-muted text-center py-4"><i class="fas fa-heart fa-2x mb-3 d-block"></i>Your wishlist is empty.</p>';
+    } else {
+      body.innerHTML = wishlist.map(p => `
+        <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded glass-card">
+          <img src="${p.image_url || 'images/placeholder.jpg'}" style="width:60px;height:60px;object-fit:cover;border-radius:8px">
+          <div class="flex-grow-1">
+            <div class="fw-bold small">${p.name}</div>
+            <div class="text-accent">৳${Number(p.price).toLocaleString()}</div>
+          </div>
+          <button class="btn btn-sm btn-gradient" onclick="addToCartFromWishlist(${p.id})">Add to Cart</button>
+          <button class="btn btn-sm btn-outline-danger" onclick="removeFromWishlist(${p.id})"><i class="fas fa-trash"></i></button>
+        </div>`).join('');
+    }
+    new bootstrap.Modal(document.getElementById('wishlistModal')).show();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>cPanel Hosting Guide – JerseyZone BD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: #16161f;
+      --border: rgba(255,255,255,0.08);
+      --accent: #00d4ff;
+      --green: #00ff7f;
+      --red: #ff3b5c;
+      --yellow: #ffc107;
+      --text: #f0f0f5;
+      --muted: #8888aa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    .guide-header { background: linear-gradient(135deg, #0d1b3e, #0a0a0f); padding: 60px 0 40px; border-bottom: 1px solid var(--border); }
+    .guide-header h1 { font-size: 2.5rem; font-weight: 900; }
+    .accent-text { color: var(--accent); }
+    .green-text { color: var(--green); }
+    .red-text { color: var(--red); }
+
+    .step-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-bottom: 24px; transition: all 0.3s; }
+    .step-card:hover { border-color: var(--accent); box-shadow: 0 8px 30px rgba(0,212,255,0.1); }
+    .step-number { width: 44px; height: 44px; background: linear-gradient(135deg, var(--accent), #0070ff); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #000; font-size: 1.1rem; flex-shrink: 0; }
+    .step-title { font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+    .step-content { color: var(--muted); line-height: 1.8; }
+    .step-content strong { color: var(--text); }
+    .step-content code { background: rgba(0,212,255,0.1); color: var(--accent); padding: 2px 8px; border-radius: 4px; font-size: 0.9rem; }
+
+    .warning-box { background: rgba(255,193,7,0.08); border: 1px solid rgba(255,193,7,0.25); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+    .success-box { background: rgba(0,255,127,0.08); border: 1px solid rgba(0,255,127,0.25); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+    .danger-box { background: rgba(255,59,92,0.08); border: 1px solid rgba(255,59,92,0.25); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+    .info-box { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.25); border-radius: 10px; padding: 16px 20px; margin: 12px 0; }
+
+    .file-tree { background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; font-family: monospace; font-size: 0.88rem; line-height: 2; }
+    .file-tree .dir { color: var(--accent); }
+    .file-tree .file { color: var(--muted); }
+    .file-tree .php-file { color: #f59e0b; }
+    .file-tree .html-file { color: #34d399; }
+    .file-tree .sql-file { color: #a78bfa; }
+
+    .sql-block { background: rgba(0,0,0,0.4); border: 1px solid rgba(168,85,247,0.3); border-radius: 10px; padding: 20px; font-family: monospace; font-size: 0.85rem; color: #a78bfa; line-height: 1.8; overflow-x: auto; }
+
+    .check-list { list-style: none; padding: 0; }
+    .check-list li { padding: 8px 0; display: flex; align-items: flex-start; gap: 10px; color: var(--muted); }
+    .check-list li::before { content: '✅'; flex-shrink: 0; }
+    .check-list li.warning::before { content: '⚠️'; }
+    .check-list li.important::before { content: '🔴'; }
+
+    .section-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .badge-tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+    .badge-php { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+    .badge-sql { background: rgba(168,85,247,0.15); color: #a78bfa; border: 1px solid rgba(168,85,247,0.3); }
+    .badge-html { background: rgba(52,211,153,0.15); color: #34d399; border: 1px solid rgba(52,211,153,0.3); }
+    .badge-css { background: rgba(0,212,255,0.15); color: var(--accent); border: 1px solid rgba(0,212,255,0.3); }
+
+    .sidebar { position: sticky; top: 20px; }
+    .sidebar-nav { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .sidebar-nav a { display: block; color: var(--muted); text-decoration: none; padding: 6px 0; font-size: 0.88rem; transition: all 0.2s; border-bottom: 1px solid var(--border); }
+    .sidebar-nav a:last-child { border-bottom: none; }
+    .sidebar-nav a:hover { color: var(--accent); padding-left: 8px; }
+  </style>
+</head>
+<body>
+
+<div class="guide-header">
+  <div class="container">
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <i class="fas fa-server fa-2x" style="color:var(--accent)"></i>
+      <div>
+        <h1><span class="accent-text">cPanel</span> Hosting Guide</h1>
+        <p style="color:var(--muted);margin:0">JerseyZone BD – Complete Step-by-Step Deployment Guide</p>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap gap-3">
+      <span class="badge-tag badge-php">PHP 7.4+</span>
+      <span class="badge-tag badge-sql">MySQL 5.7+</span>
+      <span class="badge-tag badge-html">HTML5</span>
+      <span class="badge-tag badge-css">Bootstrap 5</span>
+      <span class="badge-tag" style="background:rgba(0,255,127,0.15);color:var(--green);border:1px solid rgba(0,255,127,0.3)">cPanel Ready</span>
+    </div>
+  </div>
+</div>
+
+<div class="container py-5">
+  <div class="row g-5">
+
+    <!-- SIDEBAR -->
+    <div class="col-lg-3">
+      <div class="sidebar">
+        <div class="sidebar-nav">
+          <div style="color:var(--accent);font-weight:700;font-size:0.85rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px">Quick Navigation</div>
+          <a href="#step1">① Project Files Prepare</a>
+          <a href="#step2">② ZIP File তৈরি করুন</a>
+          <a href="#step3">③ cPanel Login</a>
+          <a href="#step4">④ File Manager Upload</a>
+          <a href="#step5">⑤ Database তৈরি করুন</a>
+          <a href="#step6">⑥ Database User তৈরি</a>
+          <a href="#step7">⑦ phpMyAdmin Import</a>
+          <a href="#step8">⑧ config.php সেটআপ</a>
+          <a href="#step9">⑨ Upload Folder Permission</a>
+          <a href="#step10">⑩ Website Test করুন</a>
+          <a href="#step11">⑪ Admin Panel সেটআপ</a>
+          <a href="#step12">⑫ WhatsApp নম্বর আপডেট</a>
+          <a href="#troubleshoot">🔧 Troubleshooting</a>
+          <a href="#security">🔐 Security Tips</a>
+        </div>
+
+        <div class="info-box mt-3">
+          <i class="fas fa-info-circle" style="color:var(--accent)"></i>
+          <strong style="color:var(--text)"> Database Info</strong><br>
+          <small style="color:var(--muted)">
+            DB Name: <code>jerseyto_build</code><br>
+            DB User: <code>jerseyto_build</code><br>
+            Host: <code>localhost</code>
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-lg-9">
+
+      <!-- PROJECT STRUCTURE -->
+      <div class="mb-5" id="step0">
+        <div class="section-title">📁 Project File Structure</div>
+        <div class="step-card">
+          <div class="file-tree">
+<span class="dir">jerseyzone-bd/</span>
+├── <span class="html-file">index.html</span>           (Home Page)
+├── <span class="html-file">shop.html</span>            (Shop Page)
+├── <span class="html-file">cart.html</span>            (Cart Page)
+├── <span class="html-file">checkout.html</span>        (Checkout Page)
+├── <span class="html-file">product.html</span>         (Product Detail)
+├── <span class="html-file">admin.html</span>           (Admin Login)
+├── <span class="html-file">dashboard.html</span>       (Admin Dashboard)
+├── <span class="sql-file">database.sql</span>          (Database Schema)
+├── <span class="dir">css/</span>
+│   ├── <span class="file">style.css</span>             (Main Styles)
+│   └── <span class="file">admin.css</span>             (Admin Styles)
+├── <span class="dir">js/</span>
+│   ├── <span class="file">app.js</span>                (Core Logic)
+│   ├── <span class="file">cart.js</span>               (Cart System)
+│   └── <span class="file">admin.js</span>              (Admin Logic)
+├── <span class="dir">php/</span>
+│   ├── <span class="php-file">config.php</span>        (DB Connection)
+│   ├── <span class="php-file">get_products.php</span>  (Fetch Products)
+│   ├── <span class="php-file">add_product.php</span>   (Add Product)
+│   ├── <span class="php-file">update_product.php</span>(Edit Product)
+│   ├── <span class="php-file">delete_product.php</span>(Delete Product)
+│   ├── <span class="php-file">place_order.php</span>   (Order System)
+│   ├── <span class="php-file">get_orders.php</span>    (Fetch Orders)
+│   └── <span class="php-file">update_order.php</span>  (Order Status)
+├── <span class="dir">images/</span>                    (Static Images)
+├── <span class="dir">uploads/</span>                   (Product Images)
+└── <span class="html-file">HOSTING_GUIDE.html</span>   (This Guide)
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div id="step1" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">1</div>
+          <div class="step-title mb-0">📦 Project Files Prepare করুন (Local Computer এ)</div>
+        </div>
+        <div class="step-content">
+          <p>আপনার Computer এ এই সমস্ত files একটি folder এ রাখুন:</p>
+          <ul class="check-list mt-2">
+            <li>সব HTML files (index.html, shop.html, cart.html, etc.)</li>
+            <li>css/ folder (style.css, admin.css)</li>
+            <li>js/ folder (app.js, cart.js, admin.js)</li>
+            <li>php/ folder (সব PHP files)</li>
+            <li>images/ folder</li>
+            <li>uploads/ folder (empty, just the folder)</li>
+            <li>database.sql file</li>
+          </ul>
+          <div class="warning-box mt-3">
+            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+            <strong style="color:#ffc107">Important:</strong> uploads/ folder টি empty রাখুন কিন্তু folder টি অবশ্যই থাকতে হবে।
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">2</div>
+          <div class="step-title mb-0">🗜️ ZIP File তৈরি করুন</div>
+        </div>
+        <div class="step-content">
+          <p><strong>Windows এ:</strong></p>
+          <ol style="padding-left:20px;line-height:2">
+            <li>Project folder টি select করুন</li>
+            <li>Right click করুন</li>
+            <li><strong>"Send to" → "Compressed (zipped) folder"</strong> click করুন</li>
+            <li>File এর নাম দিন: <code>jerseyzone-bd.zip</code></li>
+          </ol>
+          <p class="mt-3"><strong>Mac এ:</strong></p>
+          <ol style="padding-left:20px;line-height:2">
+            <li>Folder select করুন</li>
+            <li>Right click → <strong>"Compress"</strong></li>
+          </ol>
+          <div class="info-box">
+            <i class="fas fa-lightbulb" style="color:var(--accent)"></i>
+            <strong style="color:var(--text)"> Tip:</strong> Folder এর ভেতরের সব files zip করুন, folder সহ নয়। অর্থাৎ zip open করলেই index.html দেখা যাবে।
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="step3" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">3</div>
+          <div class="step-title mb-0">🔑 cPanel এ Login করুন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>Browser এ যান: <code>yourdomain.com/cpanel</code> অথবা <code>yourdomain.com:2083</code></li>
+            <li>Hosting provider এর দেওয়া Username ও Password দিয়ে login করুন</li>
+            <li>cPanel Dashboard দেখা যাবে</li>
+          </ol>
+          <div class="info-box">
+            <i class="fas fa-info-circle" style="color:var(--accent)"></i>
+            Login URL সাধারণত Hosting company Welcome Email এ পাওয়া যায়।
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div id="step4" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">4</div>
+          <div class="step-title mb-0">📤 File Manager এ Upload করুন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>cPanel এ <strong>"File Manager"</strong> icon এ click করুন</li>
+            <li><strong>"public_html"</strong> folder এ যান (double click)</li>
+            <li>উপরের menu থেকে <strong>"Upload"</strong> button click করুন</li>
+            <li>আপনার <code>jerseyzone-bd.zip</code> file select করুন এবং upload করুন</li>
+            <li>Upload complete হলে File Manager এ ফিরে আসুন</li>
+            <li>ZIP file টি select করুন → <strong>"Extract"</strong> button click করুন</li>
+            <li>Extract location: <code>/public_html/</code> রাখুন</li>
+            <li><strong>"Extract Files"</strong> click করুন</li>
+          </ol>
+          <div class="success-box">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            Extract এর পর public_html এর ভেতরে index.html, shop.html, php/ folder ইত্যাদি দেখা যাবে।
+          </div>
+          <div class="warning-box">
+            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+            <strong>Subdirectory তে install করতে চাইলে:</strong> public_html এর ভেতরে <code>jerseyzone</code> নামে folder তৈরি করুন এবং সেখানে extract করুন। তাহলে URL হবে: <code>yourdomain.com/jerseyzone/</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div id="step5" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">5</div>
+          <div class="step-title mb-0">🗄️ MySQL Database তৈরি করুন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>cPanel Home এ ফিরুন</li>
+            <li><strong>"MySQL Databases"</strong> icon click করুন</li>
+            <li><strong>"Create New Database"</strong> section এ যান</li>
+            <li>Database name এর field এ লিখুন: <code>build</code></li>
+            <li>cPanel automatically prefix add করবে, final name হবে: <code>jerseyto_build</code></li>
+            <li><strong>"Create Database"</strong> button click করুন</li>
+            <li>Success message দেখা যাবে ✅</li>
+          </ol>
+          <div class="info-box">
+            <i class="fas fa-info-circle" style="color:var(--accent)"></i>
+            cPanel এ database name এর আগে automatically hosting username যোগ হয়। যেমন: username_build → <code>jerseyto_build</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div id="step6" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">6</div>
+          <div class="step-title mb-0">👤 Database User তৈরি ও Assign করুন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>একই MySQL Databases page এ নিচে scroll করুন</li>
+            <li><strong>"MySQL Users"</strong> section খুঁজুন</li>
+            <li>Username: <code>build</code> (full name হবে <code>jerseyto_build</code>)</li>
+            <li>Password: একটি strong password দিন (এটা মনে রাখুন!)</li>
+            <li><strong>"Create User"</strong> click করুন</li>
+            <li>এরপর <strong>"Add User to Database"</strong> section এ যান</li>
+            <li>User: <code>jerseyto_build</code> select করুন</li>
+            <li>Database: <code>jerseyto_build</code> select করুন</li>
+            <li><strong>"Add"</strong> click করুন</li>
+            <li>Next page এ <strong>"ALL PRIVILEGES"</strong> checkbox tick করুন</li>
+            <li><strong>"Make Changes"</strong> click করুন ✅</li>
+          </ol>
+          <div class="danger-box">
+            <i class="fas fa-exclamation-circle" style="color:var(--red)"></i>
+            <strong style="color:var(--red)">⚠️ Password মনে রাখুন!</strong> এই password টি পরে config.php এ দিতে হবে।
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 7 -->
+      <div id="step7" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">7</div>
+          <div class="step-title mb-0">📊 phpMyAdmin দিয়ে SQL Import করুন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>cPanel এ <strong>"phpMyAdmin"</strong> icon click করুন</li>
+            <li>Left panel এ <strong>jerseyto_build</strong> database click করুন</li>
+            <li>Top menu তে <strong>"Import"</strong> tab click করুন</li>
+            <li><strong>"Choose File"</strong> click করে <code>database.sql</code> file select করুন</li>
+            <li>Format: <strong>SQL</strong> select থাকবে (default)</li>
+            <li>নিচে <strong>"Go"</strong> button click করুন</li>
+            <li>Success message দেখা যাবে: "Import has been successfully finished"</li>
+          </ol>
+          <div class="success-box">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            Import success হলে left panel এ <strong>products</strong> এবং <strong>orders</strong> নামে দুটি table দেখা যাবে এবং 16টি sample product ও থাকবে।
+          </div>
+          <div class="warning-box">
+            <i class="fas fa-lightbulb text-warning me-2"></i>
+            phpMyAdmin এ Import করার আগে database টি select করতে হবে, নইলে error আসবে।
+          </div>
+
+          <p class="mt-3"><strong>অথবা SQL Manually Run করুন:</strong></p>
+          <p class="text-muted small">phpMyAdmin → jerseyto_build database → SQL tab → এই code paste করে Run করুন:</p>
+          <div class="sql-block mt-2">
+CREATE TABLE IF NOT EXISTS `products` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(255) NOT NULL,
+  `team_name` VARCHAR(150) DEFAULT NULL,
+  `category` ENUM('football','cricket','basketball','training','sneakers','accessories') NOT NULL,
+  `price` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `old_price` DECIMAL(10,2) DEFAULT 0.00,
+  `stock` INT(11) NOT NULL DEFAULT 10,
+  `rating` DECIMAL(3,1) DEFAULT 4.5,
+  `review_count` INT(11) DEFAULT 0,
+  `sizes` VARCHAR(100) DEFAULT 'S,M,L,XL,XXL',
+  `image_url` TEXT DEFAULT NULL,
+  `description` TEXT DEFAULT NULL,
+  `badge` ENUM('','new','hot','flash','bestseller') DEFAULT '',
+  `is_new` TINYINT(1) DEFAULT 0,
+  `is_hot` TINYINT(1) DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `orders` (
+  `id` INT(11) NOT NULL AUTO_INCREMENT,
+  `customer_name` VARCHAR(150) NOT NULL,
+  `phone` VARCHAR(20) NOT NULL,
+  `whatsapp` VARCHAR(20) DEFAULT NULL,
+  `city` VARCHAR(100) NOT NULL,
+  `address` TEXT NOT NULL,
+  `notes` TEXT DEFAULT NULL,
+  `payment_method` VARCHAR(50) DEFAULT 'cod',
+  `delivery_charge` DECIMAL(10,2) DEFAULT 80.00,
+  `subtotal` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `total` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `items` LONGTEXT DEFAULT NULL,
+  `status` ENUM('pending','confirmed','shipped','delivered','cancelled') DEFAULT 'pending',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 8 -->
+      <div id="step8" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">8</div>
+          <div class="step-title mb-0">⚙️ config.php এ Database Password দিন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>cPanel → <strong>File Manager</strong> → public_html → php/ folder এ যান</li>
+            <li><strong>config.php</strong> file টি right click করে <strong>"Edit"</strong> click করুন</li>
+            <li>এই line খুঁজুন:</li>
+          </ol>
+          <div class="sql-block mt-2 mb-3">define('DB_PASS', 'YOUR_DB_PASSWORD_HERE');</div>
+          <ol start="4" style="padding-left:20px;line-height:2">
+            <li>এই line টি এভাবে পরিবর্তন করুন (আপনার actual password দিয়ে):</li>
+          </ol>
+          <div class="sql-block mb-3">define('DB_PASS', 'আপনার_database_password');</div>
+          <ol start="5" style="padding-left:20px;line-height:2">
+            <li><strong>"Save Changes"</strong> click করুন</li>
+          </ol>
+          <div class="danger-box">
+            <i class="fas fa-exclamation-circle" style="color:var(--red)"></i>
+            এই step টি সবচেয়ে important! Password ভুল হলে website কাজ করবে না।
+          </div>
+          <div class="info-box mt-2">
+            <i class="fas fa-info-circle" style="color:var(--accent)"></i>
+            DB_HOST সাধারণত <code>localhost</code> ই থাকে। কিছু hosting এ different হতে পারে। Hosting support থেকে জিজ্ঞেস করুন।
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 9 -->
+      <div id="step9" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">9</div>
+          <div class="step-title mb-0">🔓 Uploads Folder Permission সেট করুন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>File Manager এ <strong>uploads/</strong> folder খুঁজুন</li>
+            <li>Folder টি right click করুন</li>
+            <li><strong>"Change Permissions"</strong> click করুন</li>
+            <li>Permission value: <code>755</code> সেট করুন</li>
+            <li><strong>"Change Permissions"</strong> confirm করুন</li>
+          </ol>
+          <div class="warning-box">
+            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+            uploads/ folder না থাকলে তৈরি করুন: File Manager → "New Folder" → নাম দিন: uploads
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 10 -->
+      <div id="step10" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">10</div>
+          <div class="step-title mb-0">🌐 Website Test করুন</div>
+        </div>
+        <div class="step-content">
+          <p>Browser এ এই URLs test করুন:</p>
+          <ul class="check-list mt-2">
+            <li><code>yourdomain.com/</code> → Home page দেখা যাবে</li>
+            <li><code>yourdomain.com/shop.html</code> → Products load হবে</li>
+            <li><code>yourdomain.com/php/get_products.php?all=1</code> → JSON response দেখা যাবে</li>
+            <li><code>yourdomain.com/admin.html</code> → Admin login page</li>
+          </ul>
+          <div class="success-box mt-3">
+            <i class="fas fa-check-circle text-success me-2"></i>
+            PHP API থেকে JSON response এলে database connection সঠিক হয়েছে!
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 11 -->
+      <div id="step11" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">11</div>
+          <div class="step-title mb-0">🔐 Admin Panel সেটআপ করুন</div>
+        </div>
+        <div class="step-content">
+          <ol style="padding-left:20px;line-height:2">
+            <li>Browse করুন: <code>yourdomain.com/admin.html</code></li>
+            <li>Default credentials দিয়ে login করুন:
+              <ul style="list-style:none;padding-left:20px">
+                <li>Username: <code>admin</code></li>
+                <li>Password: <code>admin123</code></li>
+              </ul>
+            </li>
+            <li>Dashboard দেখা যাবে</li>
+            <li><strong>"Add Product"</strong> এ click করে প্রথম product add করুন</li>
+            <li>Image upload করুন বা Image URL দিন</li>
+            <li>Save করুন — Website এ instantly দেখা যাবে!</li>
+          </ol>
+          <div class="danger-box">
+            <i class="fas fa-lock" style="color:var(--red)"></i>
+            <strong style="color:var(--red)"> Admin Password পরিবর্তন করুন!</strong><br>
+            Dashboard → Settings → Change Password এ গিয়ে password পরিবর্তন করুন।<br>
+            আরো secure করতে <code>admin.html</code> এ username ও password hardcode পরিবর্তন করুন।
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 12 -->
+      <div id="step12" class="step-card">
+        <div class="d-flex gap-3 align-items-center mb-3">
+          <div class="step-number">12</div>
+          <div class="step-title mb-0">💬 WhatsApp নম্বর আপডেট করুন</div>
+        </div>
+        <div class="step-content">
+          <p>সব HTML files এ <code>8801XXXXXXXXX</code> replace করতে হবে আপনার actual WhatsApp নম্বর দিয়ে:</p>
+          <ol style="padding-left:20px;line-height:2">
+            <li>File Manager এ যান</li>
+            <li>যেকোনো HTML file → Edit → Ctrl+H (Find & Replace)</li>
+            <li>Find: <code>8801XXXXXXXXX</code></li>
+            <li>Replace with: আপনার নম্বর যেমন <code>8801711123456</code></li>
+            <li>সব files এ repeat করুন: index.html, product.html, cart.html, checkout.html</li>
+          </ol>
+          <div class="info-box">
+            <i class="fas fa-whatsapp" style="color:#25d366"></i>
+            Format: <code>880</code> + আপনার 10 digit নম্বর (শুরুর 0 ছাড়া)<br>
+            যেমন: 01711-123456 হলে লিখুন → <code>8801711123456</code>
+          </div>
+        </div>
+      </div>
+
+      <!-- TROUBLESHOOTING -->
+      <div id="troubleshoot" class="mt-4">
+        <div class="section-title">🔧 Troubleshooting – সমস্যা ও সমাধান</div>
+
+        <div class="step-card">
+          <div class="step-title">❌ "Database connection failed" error</div>
+          <div class="step-content">
+            <ul class="check-list">
+              <li>config.php এ DB_PASS সঠিক দিয়েছেন কিনা check করুন</li>
+              <li>DB_NAME: <code>jerseyto_build</code> exactly এভাবে আছে কিনা দেখুন</li>
+              <li>DB_USER: <code>jerseyto_build</code> exactly এভাবে আছে কিনা দেখুন</li>
+              <li>MySQL Database এ user টি properly assign হয়েছে কিনা দেখুন</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title">❌ Products load হচ্ছে না</div>
+          <div class="step-content">
+            <ul class="check-list">
+              <li>Browser console open করুন (F12) → Errors দেখুন</li>
+              <li>URL এ direct API call করুন: <code>domain.com/php/get_products.php?all=1</code></li>
+              <li>database.sql সঠিকভাবে import হয়েছে কিনা phpMyAdmin এ check করুন</li>
+              <li>Admin Panel থেকে কিছু products add করুন</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title">❌ Image upload হচ্ছে না</div>
+          <div class="step-content">
+            <ul class="check-list">
+              <li>uploads/ folder এর permission 755 আছে কিনা check করুন</li>
+              <li>PHP.ini তে upload_max_filesize কমপক্ষে 5M আছে কিনা দেখুন</li>
+              <li>Image URL দিয়ে product add করে দেখুন (upload alternative)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title">❌ 500 Internal Server Error</div>
+          <div class="step-content">
+            <ul class="check-list">
+              <li>PHP version 7.4+ আছে কিনা cPanel → PHP Manager এ check করুন</li>
+              <li>File permissions check করুন (PHP files: 644, folders: 755)</li>
+              <li>cPanel এ Error Logs দেখুন: Logs → Error Logs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title">❌ 404 Not Found error on PHP files</div>
+          <div class="step-content">
+            <ul class="check-list">
+              <li>php/ folder সঠিক জায়গায় extract হয়েছে কিনা দেখুন</li>
+              <li>File names case-sensitive: <code>get_products.php</code> (lowercase)</li>
+              <li>File Manager এ php/ folder এর ভেতরে সব .php files আছে কিনা verify করুন</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECURITY -->
+      <div id="security" class="mt-4">
+        <div class="section-title">🔐 Security Recommendations</div>
+        <div class="step-card">
+          <div class="step-content">
+            <ul class="check-list">
+              <li class="important">admin.html এ default password পরিবর্তন করুন অবশ্যই</li>
+              <li>Hosting SSL certificate enable করুন (HTTPS)</li>
+              <li>config.php file এর permission 600 সেট করুন</li>
+              <li>Regular database backup নিন phpMyAdmin থেকে</li>
+              <li>uploads/ folder এ .htaccess দিয়ে PHP execution বন্ধ করুন</li>
+              <li>Database password strong রাখুন (8+ characters, mixed)</li>
+              <li class="warning">database.sql file deployment এর পর delete করুন</li>
+              <li class="warning">HOSTING_GUIDE.html file public থেকে সরিয়ে দিন</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DONE -->
+      <div class="success-box mt-4 p-4 rounded" style="background:rgba(0,255,127,0.05);border:1px solid rgba(0,255,127,0.2)">
+        <h4 style="color:var(--green)">🎉 Congratulations!</h4>
+        <p class="mt-2" style="color:var(--muted)">সব steps সঠিকভাবে follow করলে আপনার JerseyZone BD website live হয়ে যাবে!</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <a href="index.html" class="btn btn-sm" style="background:linear-gradient(135deg,#00d4ff,#0070ff);color:#000;font-weight:700;border:none;border-radius:8px;padding:8px 18px">🏠 Go to Website</a>
+          <a href="admin.html" class="btn btn-sm" style="background:rgba(255,255,255,0.07);color:#f0f0f5;border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 18px">⚙️ Admin Panel</a>
+        </div>
+      </div>
+
+    </div><!-- /col -->
+  </div><!-- /row -->
+</div><!-- /container -->
+
+<div style="background:var(--card);border-top:1px solid var(--border);padding:20px;text-align:center;margin-top:40px">
+  <p style="color:var(--muted);margin:0">JerseyZone BD – Premium Sports Jersey E-Commerce | Made with ❤️ in Bangladesh</p>
+</div>
+
+</body>
+</html>

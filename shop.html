@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop – JerseyZone BD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top navbar-dark glass-nav" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand-logo" href="index.html">
+      <i class="fas fa-futbol me-2 text-accent"></i>JerseyZone<span class="text-accent">BD</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+          <ul class="dropdown-menu glass-dropdown">
+            <li><a class="dropdown-item" href="shop.html?cat=football">⚽ Football</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=cricket">🏏 Cricket</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=basketball">🏀 Basketball</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=training">🏋️ Training Kits</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=sneakers">👟 Sneakers</a></li>
+            <li><a class="dropdown-item" href="shop.html?cat=accessories">🎽 Accessories</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="d-flex align-items-center gap-3">
+        <a href="#" class="nav-icon" onclick="toggleSearch()"><i class="fas fa-search"></i></a>
+        <a href="#" class="nav-icon position-relative" onclick="openWishlist()">
+          <i class="fas fa-heart"></i>
+          <span class="badge-dot" id="wishlistCount">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon position-relative">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="badge-dot" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-box-wrap">
+    <input type="text" id="searchInput" placeholder="Search jerseys, teams, sports..." onkeyup="liveSearch(event)"/>
+    <i class="fas fa-times close-search" onclick="toggleSearch()"></i>
+  </div>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active" id="breadcrumbCurrent">All Products</li>
+      </ol>
+    </nav>
+    <h1 class="section-title mt-2">Our <span class="text-gradient" id="shopTitle">Full Collection</span></h1>
+    <p class="text-muted" id="shopSubtitle">Browse all premium sports jerseys and accessories.</p>
+  </div>
+</section>
+
+<!-- SHOP SECTION -->
+<section class="section-darker py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- SIDEBAR -->
+      <div class="col-lg-3">
+        <div class="shop-sidebar">
+
+          <!-- SEARCH -->
+          <div class="mb-4">
+            <div class="sidebar-heading">🔍 Search</div>
+            <div class="input-group">
+              <input type="text" id="sidebarSearch" class="form-control" placeholder="Search products..."
+                     style="background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-primary);border-radius:var(--radius-sm) 0 0 var(--radius-sm)"
+                     onkeyup="applyFilters()"/>
+              <button class="btn btn-gradient px-3" onclick="applyFilters()"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <!-- CATEGORIES -->
+          <div class="mb-4">
+            <div class="sidebar-heading">📦 Category</div>
+            <div id="catFilters">
+              <label class="filter-item">
+                <input type="radio" name="cat" value="" checked onchange="applyFilters()"/>
+                <span class="filter-label">All Categories</span>
+              </label>
+              <label class="filter-item">
+                <input type="radio" name="cat" value="football" onchange="applyFilters()"/>
+                <span class="filter-label">⚽ Football</span>
+              </label>
+              <label class="filter-item">
+                <input type="radio" name="cat" value="cricket" onchange="applyFilters()"/>
+                <span class="filter-label">🏏 Cricket</span>
+              </label>
+              <label class="filter-item">
+                <input type="radio" name="cat" value="basketball" onchange="applyFilters()"/>
+                <span class="filter-label">🏀 Basketball</span>
+              </label>
+              <label class="filter-item">
+                <input type="radio" name="cat" value="training" onchange="applyFilters()"/>
+                <span class="filter-label">🏋️ Training Kits</span>
+              </label>
+              <label class="filter-item">
+                <input type="radio" name="cat" value="sneakers" onchange="applyFilters()"/>
+                <span class="filter-label">👟 Sneakers</span>
+              </label>
+              <label class="filter-item">
+                <input type="radio" name="cat" value="accessories" onchange="applyFilters()"/>
+                <span class="filter-label">🎽 Accessories</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- SIZE -->
+          <div class="mb-4">
+            <div class="sidebar-heading">📏 Size</div>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="size-btn" onclick="toggleSizeFilter(this,'S')">S</button>
+              <button class="size-btn" onclick="toggleSizeFilter(this,'M')">M</button>
+              <button class="size-btn" onclick="toggleSizeFilter(this,'L')">L</button>
+              <button class="size-btn" onclick="toggleSizeFilter(this,'XL')">XL</button>
+              <button class="size-btn" onclick="toggleSizeFilter(this,'XXL')">XXL</button>
+            </div>
+          </div>
+
+          <!-- PRICE -->
+          <div class="mb-4">
+            <div class="sidebar-heading">💰 Price Range</div>
+            <input type="range" class="price-range" id="priceRange" min="0" max="5000" value="5000" step="50"
+                   oninput="document.getElementById('priceVal').textContent='৳'+this.value; applyFilters()"/>
+            <div class="d-flex justify-content-between mt-1">
+              <small class="text-muted">৳0</small>
+              <small style="color:var(--accent);font-weight:700">Max: <span id="priceVal">৳5000</span></small>
+            </div>
+          </div>
+
+          <!-- TEAMS -->
+          <div class="mb-4">
+            <div class="sidebar-heading">🏆 Team / Brand</div>
+            <div id="teamFilters">
+              <label class="filter-item">
+                <input type="checkbox" value="barcelona" onchange="applyFilters()"/>
+                <span class="filter-label">FC Barcelona</span>
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="real madrid" onchange="applyFilters()"/>
+                <span class="filter-label">Real Madrid</span>
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="manchester" onchange="applyFilters()"/>
+                <span class="filter-label">Manchester</span>
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="bangladesh" onchange="applyFilters()"/>
+                <span class="filter-label">Bangladesh</span>
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="india" onchange="applyFilters()"/>
+                <span class="filter-label">India</span>
+              </label>
+              <label class="filter-item">
+                <input type="checkbox" value="pakistan" onchange="applyFilters()"/>
+                <span class="filter-label">Pakistan</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-glass w-100" onclick="clearFilters()">
+            <i class="fas fa-undo me-2"></i>Clear All Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCTS -->
+      <div class="col-lg-9">
+        <!-- TOP BAR -->
+        <div class="shop-topbar">
+          <div class="d-flex align-items-center gap-2">
+            <span style="color:var(--text-secondary);font-size:0.88rem">Showing</span>
+            <strong style="color:var(--accent)" id="resultCount">0</strong>
+            <span style="color:var(--text-secondary);font-size:0.88rem">products</span>
+          </div>
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+              <option value="latest">Latest</option>
+              <option value="popular">Popular</option>
+              <option value="price_asc">Price: Low → High</option>
+              <option value="price_desc">Price: High → Low</option>
+            </select>
+            <div class="d-flex gap-2">
+              <button class="action-btn" onclick="setView('grid')" id="gridViewBtn" title="Grid View">
+                <i class="fas fa-th"></i>
+              </button>
+              <button class="action-btn" onclick="setView('list')" id="listViewBtn" title="List View">
+                <i class="fas fa-list"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVE FILTERS -->
+        <div id="activeFiltersBar" class="d-flex flex-wrap gap-2 mb-3" style="display:none!important"></div>
+
+        <!-- GRID -->
+        <div class="row g-4" id="shopGrid">
+          <div class="col-12 text-center py-5">
+            <div class="spinner-border text-accent" role="status"></div>
+            <p class="mt-3 text-muted">Loading products...</p>
+          </div>
+        </div>
+
+        <!-- PAGINATION -->
+        <nav class="mt-5" id="paginationWrap">
+          <ul class="pagination justify-content-center gap-1" id="pagination"></ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal fade" id="quickViewModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content glass-modal">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0" id="quickViewBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST MODAL -->
+<div class="modal fade" id="wishlistModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-modal">
+      <div class="modal-header border-0">
+        <h5 class="modal-title"><i class="fas fa-heart text-accent me-2"></i>My Wishlist</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="wishlistBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="mainToast" class="toast align-items-center border-0">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>
+let allProducts = [];
+let currentPage = 1;
+const perPage = 12;
+let currentView = 'grid';
+let selectedSizes = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+  parseURLParams();
+  loadAllProducts();
+  updateCartBadge();
+  updateWishlistBadge();
+});
+
+function parseURLParams() {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat');
+  const search = params.get('search');
+  const sort = params.get('sort');
+
+  if (cat) {
+    const radio = document.querySelector(`input[name="cat"][value="${cat}"]`);
+    if (radio) radio.checked = true;
+    const labels = { football:'Football', cricket:'Cricket', basketball:'Basketball',
+                     training:'Training Kits', sneakers:'Sneakers', accessories:'Accessories' };
+    document.getElementById('shopTitle').textContent = (labels[cat] || cat) + ' Collection';
+    document.getElementById('shopSubtitle').textContent = `Browse all ${labels[cat] || cat} products.`;
+    document.getElementById('breadcrumbCurrent').textContent = labels[cat] || cat;
+  }
+
+  if (search) {
+    document.getElementById('sidebarSearch').value = search;
+  }
+
+  if (sort) {
+    const sel = document.getElementById('sortSelect');
+    if (sel) sel.value = sort;
+  }
+}
+
+function loadAllProducts() {
+  fetch('php/get_products.php?all=1')
+    .then(r => r.json())
+    .then(data => {
+      allProducts = data.success ? data.products : [];
+      applyFilters();
+    })
+    .catch(() => {
+      document.getElementById('shopGrid').innerHTML =
+        '<div class="col-12 text-center py-5"><div class="empty-state"><div class="empty-icon">⚠️</div><p>Cannot connect to database. Please check PHP/MySQL setup.</p><a href="admin.html" class="btn btn-gradient mt-3">Go to Admin Panel</a></div></div>';
+    });
+}
+
+function applyFilters() {
+  const cat = document.querySelector('input[name="cat"]:checked')?.value || '';
+  const search = document.getElementById('sidebarSearch')?.value.toLowerCase() || '';
+  const maxPrice = parseInt(document.getElementById('priceRange')?.value || 9999999);
+  const sort = document.getElementById('sortSelect')?.value || 'latest';
+  const teamChecks = [...document.querySelectorAll('#teamFilters input:checked')].map(i => i.value);
+
+  let filtered = allProducts.filter(p => {
+    if (cat && p.category !== cat) return false;
+    if (search && !p.name.toLowerCase().includes(search) && !(p.team_name || '').toLowerCase().includes(search)) return false;
+    if (p.price > maxPrice) return false;
+    if (selectedSizes.length && !selectedSizes.some(s => (p.sizes || '').includes(s))) return false;
+    if (teamChecks.length && !teamChecks.some(t => (p.team_name || '').toLowerCase().includes(t))) return false;
+    return true;
+  });
+
+  // Sort
+  if (sort === 'price_asc') filtered.sort((a, b) => a.price - b.price);
+  else if (sort === 'price_desc') filtered.sort((a, b) => b.price - a.price);
+  else if (sort === 'popular') filtered.sort((a, b) => (b.review_count || 0) - (a.review_count || 0));
+  else filtered.sort((a, b) => b.id - a.id);
+
+  document.getElementById('resultCount').textContent = filtered.length;
+  currentPage = 1;
+  renderPage(filtered);
+  renderPagination(filtered);
+}
+
+function renderPage(products) {
+  const start = (currentPage - 1) * perPage;
+  const page = products.slice(start, start + perPage);
+  const grid = document.getElementById('shopGrid');
+
+  if (page.length === 0) {
+    grid.innerHTML = `
+      <div class="col-12">
+        <div class="empty-state">
+          <div class="empty-icon">😔</div>
+          <h5>No products found</h5>
+          <p class="text-muted">Try adjusting your filters or <button class="btn btn-sm btn-outline-accent ms-2" onclick="clearFilters()">Clear Filters</button></p>
+        </div>
+      </div>`;
+    return;
+  }
+
+  if (currentView === 'grid') {
+    grid.className = 'row g-4';
+    grid.innerHTML = page.map(p => buildProductCard(p)).join('');
+  } else {
+    grid.className = 'row g-3';
+    grid.innerHTML = page.map(p => buildListCard(p)).join('');
+  }
+}
+
+function buildListCard(p) {
+  const discount = p.old_price > p.price ? Math.round((1 - p.price / p.old_price) * 100) : 0;
+  return `
+    <div class="col-12">
+      <div class="product-card d-flex flex-row" style="height:auto">
+        <div class="product-img-wrap" style="height:140px;width:160px;flex-shrink:0;border-radius:var(--radius) 0 0 var(--radius)">
+          <img src="${p.image_url || 'images/placeholder.jpg'}" alt="${escHtml(p.name)}"
+               onerror="this.src='images/placeholder.jpg'" style="height:140px"/>
+          ${discount > 0 ? `<div class="product-badges"><span class="badge-discount">-${discount}%</span></div>` : ''}
+        </div>
+        <div class="product-body flex-grow-1 d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div>
+            <div class="product-category">${escHtml(p.category)}</div>
+            <div class="product-name" style="white-space:normal;font-size:1rem">${escHtml(p.name)}</div>
+            <div class="product-team"><i class="fas fa-shield-alt me-1"></i>${escHtml(p.team_name || '')}</div>
+            <div class="product-rating"><span class="stars">${buildStars(p.rating || 4.5)}</span></div>
+          </div>
+          <div class="text-end">
+            <div class="product-price">
+              <span class="price-current">৳${Number(p.price).toLocaleString()}</span>
+              ${p.old_price > p.price ? `<span class="price-old ms-2">৳${Number(p.old_price).toLocaleString()}</span>` : ''}
+            </div>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn-add-cart px-3 py-2 rounded" onclick="addToCart(${p.id},'${escHtml(p.name)}',${p.price},'${p.image_url||''}')">
+                <i class="fas fa-cart-plus me-1"></i>Add
+              </button>
+              <button class="action-btn" onclick="quickView(${p.id})"><i class="fas fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderPagination(products) {
+  const totalPages = Math.ceil(products.length / perPage);
+  const ul = document.getElementById('pagination');
+  if (totalPages <= 1) { ul.innerHTML = ''; return; }
+
+  let html = `<li class="page-item ${currentPage===1?'disabled':''}">
+    <a class="page-link" href="#" onclick="goPage(${currentPage-1},event)">‹</a></li>`;
+  for (let i = 1; i <= totalPages; i++) {
+    html += `<li class="page-item ${i===currentPage?'active':''}">
+      <a class="page-link" href="#" onclick="goPage(${i},event)">${i}</a></li>`;
+  }
+  html += `<li class="page-item ${currentPage===totalPages?'disabled':''}">
+    <a class="page-link" href="#" onclick="goPage(${currentPage+1},event)">›</a></li>`;
+  ul.innerHTML = html;
+}
+
+function goPage(page, event) {
+  event.preventDefault();
+  currentPage = page;
+  applyFilters();
+  window.scrollTo({ top: 300, behavior: 'smooth' });
+}
+
+function setView(view) {
+  currentView = view;
+  document.getElementById('gridViewBtn').classList.toggle('active', view === 'grid');
+  document.getElementById('listViewBtn').classList.toggle('active', view === 'list');
+  applyFilters();
+}
+
+function toggleSizeFilter(btn, size) {
+  const idx = selectedSizes.indexOf(size);
+  if (idx > -1) { selectedSizes.splice(idx, 1); btn.classList.remove('active'); }
+  else { selectedSizes.push(size); btn.classList.add('active'); }
+  applyFilters();
+}
+
+function clearFilters() {
+  document.querySelector('input[name="cat"][value=""]').checked = true;
+  document.getElementById('sidebarSearch').value = '';
+  document.getElementById('priceRange').value = 5000;
+  document.getElementById('priceVal').textContent = '৳5000';
+  selectedSizes = [];
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#teamFilters input').forEach(i => i.checked = false);
+  document.getElementById('sortSelect').value = 'latest';
+  applyFilters();
+}
+
+function toggleSearch() {
+  document.getElementById('searchOverlay').classList.toggle('active');
+}
+
+function liveSearch(e) {
+  const q = document.getElementById('searchInput').value.trim();
+  if (e.key === 'Enter' && q) {
+    document.getElementById('sidebarSearch').value = q;
+    toggleSearch();
+    applyFilters();
+  }
+}
+
+function openWishlist() {
+  const wishlist = JSON.parse(localStorage.getItem('jz_wishlist') || '[]');
+  const body = document.getElementById('wishlistBody');
+  if (!wishlist.length) {
+    body.innerHTML = '<p class="text-muted text-center py-4">Your wishlist is empty.</p>';
+  } else {
+    body.innerHTML = wishlist.map(p => `
+      <div class="d-flex align-items-center gap-3 mb-3 p-2 rounded glass-card">
+        <img src="${p.image_url||'images/placeholder.jpg'}" style="width:60px;height:60px;object-fit:cover;border-radius:8px">
+        <div class="flex-grow-1">
+          <div class="fw-bold small">${p.name}</div>
+          <div class="text-accent">৳${Number(p.price).toLocaleString()}</div>
+        </div>
+        <button class="btn btn-sm btn-gradient" onclick="addToCartFromWishlist(${p.id})">Add</button>
+        <button class="btn btn-sm btn-outline-danger" onclick="removeFromWishlist(${p.id})"><i class="fas fa-trash"></i></button>
+      </div>`).join('');
+  }
+  new bootstrap.Modal(document.getElementById('wishlistModal')).show();
+}
+</script>
+</body>
+</html>

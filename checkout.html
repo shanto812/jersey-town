@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout – JerseyZone BD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top navbar-dark glass-nav" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand brand-logo" href="index.html">
+      <i class="fas fa-futbol me-2 text-accent"></i>JerseyZone<span class="text-accent">BD</span>
+    </a>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <a href="cart.html" class="nav-icon position-relative">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge-dot" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item"><a href="cart.html">Cart</a></li>
+        <li class="breadcrumb-item active">Checkout</li>
+      </ol>
+    </nav>
+    <h1 class="section-title mt-2">✅ <span class="text-gradient">Checkout</span></h1>
+  </div>
+</section>
+
+<section class="section-darker py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- FORM -->
+      <div class="col-lg-7">
+        <div class="checkout-card">
+          <h5 class="fw-bold mb-4" style="color:var(--text-primary)">
+            <i class="fas fa-user me-2 text-accent"></i>Delivery Information
+          </h5>
+
+          <form id="checkoutForm" onsubmit="placeOrder(event)">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label-dark">Full Name *</label>
+                <input type="text" class="form-control form-control-dark" id="fullName"
+                       placeholder="Your full name" required/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-dark">Phone Number *</label>
+                <input type="tel" class="form-control form-control-dark" id="phone"
+                       placeholder="01XXXXXXXXX" required/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-dark">WhatsApp Number</label>
+                <input type="tel" class="form-control form-control-dark" id="whatsapp"
+                       placeholder="01XXXXXXXXX"/>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label-dark">City *</label>
+                <select class="form-control form-control-dark" id="city" required onchange="updateCheckoutDelivery()">
+                  <option value="">Select City</option>
+                  <option value="Dhaka">Dhaka</option>
+                  <option value="Chittagong">Chittagong</option>
+                  <option value="Sylhet">Sylhet</option>
+                  <option value="Rajshahi">Rajshahi</option>
+                  <option value="Khulna">Khulna</option>
+                  <option value="Barisal">Barisal</option>
+                  <option value="Rangpur">Rangpur</option>
+                  <option value="Mymensingh">Mymensingh</option>
+                  <option value="Comilla">Comilla</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label-dark">Full Address *</label>
+                <textarea class="form-control form-control-dark" id="address" rows="3"
+                          placeholder="House #, Road #, Area, Thana..." required></textarea>
+              </div>
+              <div class="col-12">
+                <label class="form-label-dark">Order Notes (Optional)</label>
+                <textarea class="form-control form-control-dark" id="notes" rows="2"
+                          placeholder="Any special instructions..."></textarea>
+              </div>
+            </div>
+
+            <!-- PAYMENT METHOD -->
+            <div class="mt-4">
+              <h6 class="fw-bold mb-3" style="color:var(--text-primary)"><i class="fas fa-money-bill me-2 text-accent"></i>Payment Method</h6>
+              <div class="d-flex flex-wrap gap-3">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cod" checked/>
+                  <div class="payment-option-box">💵 Cash on Delivery</div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="bkash"/>
+                  <div class="payment-option-box">📱 bKash</div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="nagad"/>
+                  <div class="payment-option-box">📱 Nagad</div>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gradient w-100 mt-4 py-3 fs-5" id="placeOrderBtn">
+              <i class="fas fa-check-circle me-2"></i>Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="col-lg-5">
+        <div class="cart-summary">
+          <h5 class="fw-bold mb-4" style="color:var(--text-primary)">Order Summary</h5>
+          <div id="checkoutItemsList" class="mb-3"></div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="coSubtotal">৳0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery</span>
+            <span id="coDelivery">৳80</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span class="amount" id="coTotal">৳0</span>
+          </div>
+
+          <div class="mt-4 p-3 rounded" style="background:rgba(0,255,127,0.05);border:1px solid rgba(0,255,127,0.1)">
+            <div class="d-flex gap-2 align-items-start">
+              <i class="fas fa-truck text-accent mt-1"></i>
+              <div>
+                <strong style="color:var(--text-primary);font-size:0.9rem">Delivery Info</strong>
+                <div class="text-muted" style="font-size:0.82rem">• Dhaka: ৳80 | 1-2 days</div>
+                <div class="text-muted" style="font-size:0.82rem">• Outside Dhaka: ৳120 | 2-4 days</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUCCESS MODAL -->
+<div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content glass-modal text-center p-4">
+      <div class="modal-body">
+        <div style="font-size:4rem">🎉</div>
+        <h4 class="fw-bold mt-3 mb-2" style="color:var(--text-primary)">Order Placed Successfully!</h4>
+        <p class="text-muted mb-1">Your order has been received.</p>
+        <p class="text-muted mb-3">Order ID: <strong style="color:var(--accent)" id="orderIdDisplay">#000</strong></p>
+        <div class="d-flex flex-column gap-2">
+          <a id="whatsappOrderLink" href="#" class="btn btn-whatsapp" target="_blank">
+            <i class="fab fa-whatsapp me-2"></i>Confirm on WhatsApp
+          </a>
+          <a href="index.html" class="btn btn-glass">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="mainToast" class="toast align-items-center border-0">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg"></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderCheckoutSummary();
+  updateCartBadge();
+
+  // Style payment options
+  document.querySelectorAll('input[name="payment"]').forEach(r => {
+    r.addEventListener('change', function() {
+      document.querySelectorAll('.payment-option-box').forEach(b => b.classList.remove('selected-payment'));
+      this.parentElement.querySelector('.payment-option-box').classList.add('selected-payment');
+    });
+  });
+  document.querySelector('input[name="payment"]:checked')
+    ?.parentElement.querySelector('.payment-option-box').classList.add('selected-payment');
+});
+
+function renderCheckoutSummary() {
+  const cart = getCart();
+  if (cart.length === 0) { window.location.href = 'cart.html'; return; }
+  const city = document.getElementById('city')?.value || '';
+  const isOutside = city && city !== 'Dhaka';
+  const delivery = isOutside ? 120 : 80;
+  const subtotal = getCartSubtotal();
+
+  document.getElementById('checkoutItemsList').innerHTML = cart.map(item => `
+    <div class="d-flex align-items-center gap-2 mb-2 pb-2" style="border-bottom:1px solid var(--border)">
+      <img src="${item.image || 'images/placeholder.jpg'}" style="width:46px;height:46px;object-fit:cover;border-radius:6px"
+           onerror="this.src='images/placeholder.jpg'"/>
+      <div class="flex-grow-1">
+        <div class="small fw-bold" style="color:var(--text-primary)">${item.name}</div>
+        <div class="small text-muted">Qty: ${item.qty}${item.size ? ' | ' + item.size : ''}</div>
+      </div>
+      <span style="color:var(--accent);font-weight:700">৳${(item.price*item.qty).toLocaleString()}</span>
+    </div>`).join('');
+
+  document.getElementById('coSubtotal').textContent = '৳' + subtotal.toLocaleString();
+  document.getElementById('coDelivery').textContent = '৳' + delivery;
+  document.getElementById('coTotal').textContent = '৳' + (subtotal + delivery).toLocaleString();
+}
+
+function updateCheckoutDelivery() {
+  renderCheckoutSummary();
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+  const name = document.getElementById('fullName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const whatsapp = document.getElementById('whatsapp').value.trim() || phone;
+  const city = document.getElementById('city').value;
+  const address = document.getElementById('address').value.trim();
+  const notes = document.getElementById('notes').value.trim();
+  const payment = document.querySelector('input[name="payment"]:checked')?.value || 'cod';
+
+  if (!name || !phone || !city || !address) {
+    showToast('Please fill all required fields!', 'error');
+    return;
+  }
+  if (!/^01[3-9]\d{8}$/.test(phone)) {
+    showToast('Please enter a valid BD phone number!', 'error');
+    return;
+  }
+
+  const cart = getCart();
+  const isOutside = city !== 'Dhaka';
+  const delivery = isOutside ? 120 : 80;
+  const subtotal = getCartSubtotal();
+  const total = subtotal + delivery;
+
+  const orderData = {
+    customer_name: name,
+    phone, whatsapp, city, address, notes,
+    payment_method: payment,
+    delivery_charge: delivery,
+    subtotal, total,
+    items: JSON.stringify(cart)
+  };
+
+  const btn = document.getElementById('placeOrderBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Placing Order...';
+
+  fetch('php/place_order.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(orderData)
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      const orderId = data.order_id;
+      document.getElementById('orderIdDisplay').textContent = '#' + orderId;
+      // Build WhatsApp message
+      const cartText = cart.map(i => `• ${i.name} x${i.qty} = ৳${i.price * i.qty}`).join('\n');
+      const waMsg = `🛒 *New Order from JerseyZoneBD*\n\nOrder ID: #${orderId}\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\nPayment: ${payment.toUpperCase()}\n\nItems:\n${cartText}\n\nSubtotal: ৳${subtotal}\nDelivery: ৳${delivery}\n*Total: ৳${total}*\n\nNotes: ${notes || 'None'}`;
+      document.getElementById('whatsappOrderLink').href = `https://wa.me/8801XXXXXXXXX?text=${encodeURIComponent(waMsg)}`;
+      clearCart();
+      new bootstrap.Modal(document.getElementById('successModal')).show();
+    } else {
+      throw new Error(data.message || 'Order failed');
+    }
+  })
+  .catch(err => {
+    // Fallback: still show success with WhatsApp
+    const orderId = 'WA' + Date.now();
+    document.getElementById('orderIdDisplay').textContent = '#' + orderId;
+    const cartText = cart.map(i => `• ${i.name} x${i.qty} = ৳${i.price * i.qty}`).join('\n');
+    const waMsg = `🛒 *New Order*\n\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\nPayment: ${payment}\n\n${cartText}\n\nTotal: ৳${total}`;
+    document.getElementById('whatsappOrderLink').href = `https://wa.me/8801XXXXXXXXX?text=${encodeURIComponent(waMsg)}`;
+    clearCart();
+    new bootstrap.Modal(document.getElementById('successModal')).show();
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-check-circle me-2"></i>Place Order';
+  });
+}
+</script>
+
+<style>
+.payment-option { cursor: pointer; }
+.payment-option input { display: none; }
+.payment-option-box {
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.payment-option-box:hover,
+.payment-option-box.selected-payment {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0,212,255,0.05);
+}
+</style>
+</body>
+</html>
